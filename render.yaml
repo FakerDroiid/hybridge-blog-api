@@ -1,0 +1,35 @@
+# Plantilla CP8: copiar a la raíz del repositorio de la API antes del despliegue.
+# Solo planes Free. Sin discos, escalado automático, dominios ni servicios de pago.
+# La URL real se obtiene de Render después de un despliegue exitoso.
+services:
+  - type: web
+    name: hybridge-blog-api-20261218
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm ci --omit=dev
+    # index.js aplica migraciones idempotentes antes de escuchar.
+    # Los planes Free no incluyen preDeployCommand.
+    startCommand: npm start
+    healthCheckPath: /
+    autoDeployTrigger: "off"
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "24.16.0"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: hybridge-blog-db-20261218
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+
+databases:
+  - name: hybridge-blog-db-20261218
+    plan: free
+    region: oregon
+    databaseName: hybridge_blog
+    user: hybridge_app
+    # Solo conexiones privadas desde los servicios Render de esta región.
+    ipAllowList: []
