@@ -1,5 +1,7 @@
 'use strict';
 const { Sequelize, DataTypes } = require('sequelize');
+// Referencia explícita para que el trazador serverless incluya el driver.
+const pg = require('pg');
 const { mkdirSync } = require('node:fs');
 const { dirname } = require('node:path');
 
@@ -8,7 +10,7 @@ function createDatabase({ url, storage = './data/hybridge-blog.sqlite', ssl = fa
   if (!url && storage !== ':memory:') mkdirSync(dirname(storage), { recursive: true });
   const sequelize = url
     ? new Sequelize(url, {
-        dialect: 'postgres', logging: false,
+        dialect: 'postgres', dialectModule: pg, logging: false,
         dialectOptions: ssl ? { ssl: { require: true, rejectUnauthorized: true } } : {},
         pool: { max: 5, min: 0, idle: 10000, acquire: 30000 }
       })

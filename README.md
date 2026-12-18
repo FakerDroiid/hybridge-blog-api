@@ -29,9 +29,11 @@ npm start
 
 En producción establece `NODE_ENV=production`, `DATABASE_URL` de PostgreSQL y `JWT_SECRET` privado. El servidor usa el `PORT` del proveedor y escucha en `0.0.0.0`. Sin PostgreSQL o sin un secreto válido, no inicia.
 
-Si la conexión requiere TLS, usa `DATABASE_SSL=true`: la verificación del certificado sigue habilitada. No se publican URLs privadas de base de datos ni tokens. `render.yaml` es una plantilla de servicios Free preparada para Render; todavía no afirma un despliegue ni una URL operativa. El arranque es `npm start`, el build `npm ci --omit=dev`. Umzug pertenece a las dependencias de producción; SQLite solo a las de desarrollo.
+Si la conexión requiere TLS, usa `DATABASE_SSL=true`: la verificación del certificado sigue habilitada. No se publican URLs privadas de base de datos ni tokens. `render.yaml` es una plantilla de servicios Free preparada para Render; no se desplegó en Render. Para ese arranque tradicional se usan `npm start` y el build `npm ci --omit=dev`. Umzug pertenece a las dependencias de producción; SQLite solo a las de desarrollo.
 
-La verificación realizada en este entorno utiliza **SQLite**. El adaptador PostgreSQL y la plantilla están preparados, pero no se afirma que PostgreSQL o un despliegue remoto hayan sido probados todavía.
+Se verificaron **24 comprobaciones locales con SQLite** y **17 comprobaciones sobre la URL HTTPS pública con PostgreSQL 18.7 de Neon**, el 18 de diciembre de 2026. La adaptación serverless está en `api/index.js` y `vercel.json`; `pg` se referencia explícitamente para que el empaquetador incluya el driver. Los resultados públicos, sin credenciales ni tokens, están en [`docs/evidencias/cp8_http_publico.json`](docs/evidencias/cp8_http_publico.json).
+
+La URL temporal fue https://rapid-sequoia-2afnr2j.tmp.now, con caducidad exacta **18 de diciembre de 2026 a las 07:41:04.768 de Cancún (12:41:04.768 UTC)**. La base Neon sin reclamar caduca el 21 de diciembre de 2026 a las 11:37:44.857 UTC; eso no extiende la vigencia de la URL. Las comprobaciones documentan el comportamiento durante su disponibilidad, no disponibilidad posterior. Véase [`README_DESPLIEGUE_TEMPORAL.md`](README_DESPLIEGUE_TEMPORAL.md) para la configuración, evidencia y límites.
 
 ## Modelos y migraciones
 

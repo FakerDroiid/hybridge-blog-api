@@ -3,31 +3,31 @@
 > node --test --test-concurrency=1 test/*.test.js
 
 ▶ Hybridge Blog: peticiones HTTP reales, Passport y base SQLite persistente
-  ✔ migración versionada es idempotente y crea las tres tablas (6.3428ms)
-  ✔ GET base y health responden 200; lecturas son públicas (47.6512ms)
-  ✔ los seis endpoints mutantes y DELETE con body rechazan sin token: 401 (35.2359ms)
-  ✔ registro: 201, email normalizado, hash bcrypt y ninguna contraseña expuesta (111.3653ms)
-  ✔ registro valida datos y evita emails duplicados (136.2039ms)
-  ✔ Passport local rechaza credenciales incorrectas y emite JWT válido (129.8282ms)
-  ✔ perfil exige JWT y no expone el hash (4.1745ms)
-  ✔ JWT inválido, expirado, firmado con otra clave y de usuario inexistente: 401 (5.3132ms)
-  ✔ CRUD autores: crear, listar, leer, editar y validaciones (583.1357ms)
-  ✔ crear publicaciones valida campos, autor y relación; devuelve 201 (21.7051ms)
-  ✔ lectura colección y recurso; PATCH conserva campos no enviados (21.9292ms)
-  ✔ 404 para recursos ausentes; 400 para identificadores inválidos (16.2915ms)
-  ✔ la persistencia se comprueba desde otra conexión SQLite al mismo archivo (5.7038ms)
-  ✔ autor con publicaciones activas no se elimina: 409 (3.7382ms)
-  ✔ CP3 DELETE id en BODY: sin id=400, ausente=404, existente=204 VACÍO (108.6045ms)
-  ✔ DELETE /posts/:id y /authors/:id devuelven 204 vacío y borrado lógico (106.6994ms)
-  ✔ un usuario eliminado ya no puede usar su JWT (43.5144ms)
-  ✔ JSON mal formado y ruta desconocida se manejan sin revelar detalles (3.2435ms)
-✔ Hybridge Blog: peticiones HTTP reales, Passport y base SQLite persistente (1532.3151ms)
-✔ configuración rechaza producción sin PostgreSQL y secretos débiles (0.2052ms)
+  ✔ migración versionada es idempotente y crea las tres tablas (12.6054ms)
+  ✔ GET base y health responden 200; lecturas son públicas (55.8012ms)
+  ✔ los seis endpoints mutantes y DELETE con body rechazan sin token: 401 (37.2564ms)
+  ✔ registro: 201, email normalizado, hash bcrypt y ninguna contraseña expuesta (86.4199ms)
+  ✔ registro valida datos y evita emails duplicados (135.2249ms)
+  ✔ Passport local rechaza credenciales incorrectas y emite JWT válido (132.239ms)
+  ✔ perfil exige JWT y no expone el hash (5.16ms)
+  ✔ JWT inválido, expirado, firmado con otra clave y de usuario inexistente: 401 (6.0306ms)
+  ✔ CRUD autores: crear, listar, leer, editar y validaciones (37.9755ms)
+  ✔ crear publicaciones valida campos, autor y relación; devuelve 201 (27.9703ms)
+  ✔ lectura colección y recurso; PATCH conserva campos no enviados (28.9213ms)
+  ✔ 404 para recursos ausentes; 400 para identificadores inválidos (19.1969ms)
+  ✔ la persistencia se comprueba desde otra conexión SQLite al mismo archivo (6.5651ms)
+  ✔ autor con publicaciones activas no se elimina: 409 (4.947ms)
+  ✔ CP3 DELETE id en BODY: sin id=400, ausente=404, existente=204 VACÍO (42.9733ms)
+  ✔ DELETE /posts/:id y /authors/:id devuelven 204 vacío y borrado lógico (41.8803ms)
+  ✔ un usuario eliminado ya no puede usar su JWT (14.2927ms)
+  ✔ JSON mal formado y ruta desconocida se manejan sin revelar detalles (3.1775ms)
+✔ Hybridge Blog: peticiones HTTP reales, Passport y base SQLite persistente (796.6129ms)
+✔ configuración rechaza producción sin PostgreSQL y secretos débiles (0.1818ms)
 ▶ ejemplo autónomo CP3 respeta el contrato literal de DELETE
-  ✔ sin id: 400 (48.4544ms)
-  ✔ id inexistente: 404 (6.9351ms)
-  ✔ id existente: 204 sin cuerpo y registro eliminado (5.3362ms)
-✔ ejemplo autónomo CP3 respeta el contrato literal de DELETE (81.3079ms)
+  ✔ sin id: 400 (50.4565ms)
+  ✔ id inexistente: 404 (8.1473ms)
+  ✔ id existente: 204 sin cuerpo y registro eliminado (4.9654ms)
+✔ ejemplo autónomo CP3 respeta el contrato literal de DELETE (83.603ms)
 ℹ tests 24
 ℹ suites 0
 ℹ pass 24
@@ -35,4 +35,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2712.4345
+ℹ duration_ms 1993.8169

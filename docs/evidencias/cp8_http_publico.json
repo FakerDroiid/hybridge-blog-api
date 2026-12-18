@@ -1,0 +1,104 @@
+{
+  "checked_at": "2026-12-18T11:48:58.939Z",
+  "transport": "HTTP público HTTPS en Vercel",
+  "public_url": "https://rapid-sequoia-2afnr2j.tmp.now",
+  "database": "Neon PostgreSQL real (TLS con verificación de certificado)",
+  "postgresVersion": "PostgreSQL 18.7 (fc890652) on aarch64-unknown-linux-gnu",
+  "checks": [
+    {
+      "check": "migraciones PostgreSQL e idempotencia",
+      "result": "PASS"
+    },
+    {
+      "check": "GET /",
+      "expected_status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "GET /health",
+      "expected_status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "POST /api/authors",
+      "expected_status": 401,
+      "result": "PASS"
+    },
+    {
+      "check": "POST /api/signup",
+      "expected_status": 201,
+      "result": "PASS"
+    },
+    {
+      "check": "POST /api/login",
+      "expected_status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "GET /api/profile",
+      "expected_status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "GET /api/profile",
+      "expected_status": 401,
+      "result": "PASS"
+    },
+    {
+      "check": "POST /api/authors",
+      "expected_status": 201,
+      "result": "PASS"
+    },
+    {
+      "check": "POST /api/posts",
+      "expected_status": 201,
+      "result": "PASS"
+    },
+    {
+      "check": "GET /api/posts/3",
+      "expected_status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "PATCH /api/posts/3",
+      "expected_status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "DELETE /api/posts/3",
+      "expected_status": 204,
+      "result": "PASS"
+    },
+    {
+      "check": "GET /api/posts/3",
+      "expected_status": 404,
+      "result": "PASS"
+    },
+    {
+      "check": "POST /api/posts",
+      "expected_status": 201,
+      "result": "PASS"
+    },
+    {
+      "check": "DELETE /api/posts",
+      "expected_status": 204,
+      "result": "PASS"
+    },
+    {
+      "check": "DELETE /api/authors/2",
+      "expected_status": 204,
+      "result": "PASS"
+    }
+  ],
+  "database_expires_at": "2026-12-21T11:37:44.857Z",
+  "deployment_expires_at": "2026-12-18T12:41:04.768Z",
+  "deployment_id": "dpl_FPmcL5pi9Qv3W6goDYQQKyzyA5f8",
+  "deployment_target": "production",
+  "deployment_state": "READY",
+  "base_source_commit": "c1c1687ea2f4ab438da3a50eba0b10132b54ed0c",
+  "adapter_changes": [
+    "api/index.js",
+    "vercel.json",
+    "models/index.js: require pg y dialectModule"
+  ]
+}
