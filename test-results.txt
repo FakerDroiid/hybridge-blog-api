@@ -3,38 +3,39 @@
 > node --test --test-concurrency=1 test/*.test.js
 
 ▶ Hybridge Blog: peticiones HTTP reales, Passport y base SQLite persistente
-  ✔ migración versionada es idempotente y crea las tres tablas (5.8239ms)
-  ✔ GET base y health responden 200; lecturas son públicas (48.175ms)
-  ✔ los seis endpoints mutantes y DELETE con body rechazan sin token: 401 (60.6575ms)
-  ✔ registro: 201, email normalizado, hash bcrypt y ninguna contraseña expuesta (95.0346ms)
-  ✔ registro valida datos y evita emails duplicados (133.0296ms)
-  ✔ Passport local rechaza credenciales incorrectas y emite JWT válido (132.5836ms)
-  ✔ perfil exige JWT y no expone el hash (5.1118ms)
-  ✔ JWT inválido, expirado, firmado con otra clave y de usuario inexistente: 401 (7.2623ms)
-  ✔ CRUD autores: crear, listar, leer, editar y validaciones (34.3742ms)
-  ✔ crear publicaciones valida campos, autor y relación; devuelve 201 (25.9903ms)
-  ✔ lectura colección y recurso; PATCH conserva campos no enviados (28.1742ms)
-  ✔ 404 para recursos ausentes; 400 para identificadores inválidos (17.6058ms)
-  ✔ la persistencia se comprueba desde otra conexión SQLite al mismo archivo (6.2134ms)
-  ✔ autor con publicaciones activas no se elimina: 409 (5.1454ms)
-  ✔ CP3 DELETE id en BODY: sin id=400, ausente=404, existente=204 VACÍO (48.5776ms)
-  ✔ DELETE /posts/:id y /authors/:id devuelven 204 vacío y borrado lógico (34.9323ms)
-  ✔ un usuario eliminado ya no puede usar su JWT (9.4038ms)
-  ✔ JSON mal formado y ruta desconocida se manejan sin revelar detalles (2.7857ms)
-✔ Hybridge Blog: peticiones HTTP reales, Passport y base SQLite persistente (996.9984ms)
-✔ configuración rechaza producción sin PostgreSQL y secretos débiles (0.2153ms)
+  ✔ migración versionada es idempotente y crea las tres tablas (6.5915ms)
+  ✔ GET base y health responden 200; lecturas son públicas (60.618ms)
+  ✔ los seis endpoints mutantes y DELETE con body rechazan sin token: 401 (37.9837ms)
+  ✔ registro: 201, email normalizado, hash bcrypt y ninguna contraseña expuesta (142.7445ms)
+  ✔ registro valida datos y evita emails duplicados (135.9145ms)
+  ✔ Passport local rechaza credenciales incorrectas y emite JWT válido (133.3325ms)
+  ✔ perfil exige JWT y no expone el hash (4.9037ms)
+  ✔ JWT inválido, expirado, firmado con otra clave y de usuario inexistente: 401 (6.481ms)
+  ✔ CRUD autores: crear, listar, leer, editar y validaciones (130.2378ms)
+  ✔ crear publicaciones valida campos, autor y relación; devuelve 201 (35.1814ms)
+  ✔ lectura colección y recurso; PATCH conserva campos no enviados (737.5634ms)
+  ✔ 404 para recursos ausentes; 400 para identificadores inválidos (16.3738ms)
+  ✔ la persistencia se comprueba desde otra conexión SQLite al mismo archivo (5.5894ms)
+  ✔ autor con publicaciones activas no se elimina: 409 (5.6757ms)
+  ✔ CP3 DELETE id en BODY: sin id=400, ausente=404, existente=204 VACÍO (134.3027ms)
+  ✔ DELETE /posts/:id y /authors/:id devuelven 204 vacío y borrado lógico (104.7879ms)
+  ✔ un usuario eliminado ya no puede usar su JWT (19.9275ms)
+  ✔ JSON mal formado y ruta desconocida se manejan sin revelar detalles (3.2681ms)
+✔ Hybridge Blog: peticiones HTTP reales, Passport y base SQLite persistente (1924.0778ms)
+✔ configuración rechaza producción sin PostgreSQL y secretos débiles (0.2955ms)
 ▶ ejemplo autónomo CP3 respeta el contrato literal de DELETE
-  ✔ sin id: 400 (51.8677ms)
-  ✔ id inexistente: 404 (9.5098ms)
-  ✔ id existente: 204 sin cuerpo y registro eliminado (4.2098ms)
-✔ ejemplo autónomo CP3 respeta el contrato literal de DELETE (87.4582ms)
-✔ HTTP serverless: un fallo inicial cierra el pool y la siguiente petición se recupera; el arranque concurrente se comparte (142.6612ms)
-✔ HTTP serverless: un error durante limpieza no oculta el fallo inicial ni bloquea el reintento (14.67ms)
-ℹ tests 26
+  ✔ sin id: 400 (58.9545ms)
+  ✔ id inexistente: 404 (10.701ms)
+  ✔ id existente: 204 sin cuerpo y registro eliminado (5.3583ms)
+✔ ejemplo autónomo CP3 respeta el contrato literal de DELETE (99.938ms)
+✔ HTTP serverless: un fallo inicial cierra el pool y la siguiente petición se recupera; el arranque concurrente se comparte (140.312ms)
+✔ HTTP serverless: un error durante limpieza no oculta el fallo inicial ni bloquea el reintento (13.3808ms)
+✔ HTTP serverless: el log interno conserva códigos útiles sin filtrar mensajes, URL, contraseña ni JWT (10.475ms)
+ℹ tests 27
 ℹ suites 0
-ℹ pass 26
+ℹ pass 27
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 7362.1392
+ℹ duration_ms 4605.6209

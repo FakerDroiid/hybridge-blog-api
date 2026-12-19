@@ -84,3 +84,48 @@ test('HTTP serverless: un error durante limpieza no oculta el fallo inicial ni b
   assert.deepEqual(await recovered.json(), { status: 'ok' });
   assert.equal(attempts, 2);
 });
+
+test('HTTP serverless: el log interno conserva códigos útiles sin filtrar mensajes, URL, contraseña ni JWT', async t => {
+  const privateMarker = 'postgresql://example:PRIVATE_TEST_PASSWORD@db.invalid/db?token=PRIVATE_TEST_JWT';
+  const errors = [
+    Object.assign(new Error(privateMarker), {
+      name: 'SequelizeConnectionError', code: 'ETIMEDOUT',
+      parent: { code: '28P01', message: privateMarker, detail: privateMarker },
+      original: { code: 'ENOTFOUND', message: privateMarker },
+      cause: { code: privateMarker, message: privateMarker }
+    }),
+    Object.assign(new Error(privateMarker), {
+      name: privateMarker,
+      parent: { code: privateMarker, message: privateMarker },
+      original: { code: 'XX000', message: privateMarker }
+    })
+  ];
+  const logs = [];
+  let attempt = 0;
+  const handler = createServerlessHandler({
+    databaseFactory: () => ({ sequelize: { close: async () => {} } }),
+    runMigrations: async () => { throw errors[attempt++]; },
+    reportFailure: (code, diagnostic) => logs.push({ code, diagnostic })
+  });
+  const server = handler.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  t.after(async () => { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); });
+  const url = `http://127.0.0.1:${server.address().port}/health`;
+  for (let i = 0; i < errors.length; i += 1) {
+    const response = await fetch(url);
+    assert.equal(response.status, 503);
+    const body = await response.text();
+    assert.ok(!body.includes(privateMarker));
+    assert.ok(!body.includes('28P01'));
+    assert.ok(!body.includes('ENOTFOUND'));
+    assert.ok(!body.includes('XX000'));
+  }
+  assert.deepEqual(logs[0].diagnostic, {
+    name: 'SequelizeConnectionError', code: 'ETIMEDOUT', parentCode: '28P01', originalCode: 'ENOTFOUND'
+  });
+  assert.deepEqual(logs[1].diagnostic, { name: 'Error', originalCode: 'XX000' });
+  const serialized = JSON.stringify(logs);
+  for (const fragment of ['postgresql://', 'PRIVATE_TEST_PASSWORD', 'PRIVATE_TEST_JWT', 'db.invalid', 'message', 'detail']) {
+    assert.ok(!serialized.includes(fragment));
+  }
+});
