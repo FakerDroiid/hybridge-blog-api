@@ -1,0 +1,28 @@
+{
+  "public_url": "https://hybridge-blog-api-fackkerdroiid.vercel.app",
+  "createdAtUTC": "2026-12-19T18:53:37.246Z",
+  "sourceCommit": "827fd5adabf841fa6db12c45c8f71ec63ef1ea2f",
+  "beforeDeploymentId": "dpl_H6TS6mWaLv5tjtKg7XesvPTUJGzG",
+  "author": {
+    "id": 2,
+    "name": "Autor sintético de demostración CP8"
+  },
+  "post": {
+    "id": 2,
+    "title": "Publicación de demostración CP8",
+    "content": "Este registro sintético permite comprobar la API pública y la persistencia de PostgreSQL entre despliegues. No contiene datos personales.",
+    "authorId": 2
+  },
+  "note": "Se conserva únicamente este autor y esta publicación sintéticos para revisión pública; no contienen PII.",
+  "afterRedeploy": {
+    "checkedAtUTC": "2026-12-19T18:54:06.222Z",
+    "deploymentId": "dpl_9UKDNj1XnVNr3BwNembbXsDdCpe8",
+    "checks": {
+      "authorStatus200": true,
+      "postStatus200": true,
+      "authorUnchanged": true,
+      "postUnchanged": true
+    },
+    "passed": true
+  }
+}

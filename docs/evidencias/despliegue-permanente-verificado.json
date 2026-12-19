@@ -1,0 +1,51 @@
+{
+  "checkedAtUTC": "2026-12-19T18:55:07.620Z",
+  "publicUrl": "https://hybridge-blog-api-fackkerdroiid.vercel.app",
+  "sourceCommit": "827fd5adabf841fa6db12c45c8f71ec63ef1ea2f",
+  "platform": "Vercel Hobby + Neon Free PostgreSQL",
+  "deployment": {
+    "id": "dpl_9UKDNj1XnVNr3BwNembbXsDdCpe8",
+    "readyState": "READY",
+    "target": "production",
+    "productionAlias": "hybridge-blog-api-fackkerdroiid.vercel.app",
+    "productionAliasAssigned": true,
+    "expiresAtFieldPresent": false,
+    "expiresAt": null
+  },
+  "plan": {
+    "vercel": "hobby",
+    "neon": "Free (confirmado en UI por el propietario)",
+    "paidUpgradeRequested": false
+  },
+  "publicHealth": {
+    "url": "https://hybridge-blog-api-fackkerdroiid.vercel.app/health",
+    "status": 200,
+    "body": {
+      "status": "ok"
+    },
+    "vercelAuthenticationUsed": false
+  },
+  "httpChecks": {
+    "passed": 34,
+    "failed": 0,
+    "report": "evidencia-http-permanente.json"
+  },
+  "persistence": {
+    "report": "persistencia-demo-permanente.json",
+    "beforeDeploymentId": "dpl_H6TS6mWaLv5tjtKg7XesvPTUJGzG",
+    "afterDeploymentId": "dpl_9UKDNj1XnVNr3BwNembbXsDdCpe8",
+    "sameCodeCommit": true,
+    "authorId": 2,
+    "postId": 2,
+    "authorUrl": "https://hybridge-blog-api-fackkerdroiid.vercel.app/api/authors/2",
+    "postUrl": "https://hybridge-blog-api-fackkerdroiid.vercel.app/api/posts/2",
+    "checkedFieldsUnchanged": true
+  },
+  "retention": "Sin caducidad programada: despliegue normal de cuenta, alias de producción asignado y PostgreSQL en cuenta Free. La disponibilidad sigue sujeta a cuotas y continuidad de las cuentas/proveedores.",
+  "officialSources": {
+    "neonFree": "https://neon.com/pricing",
+    "vercelHobby": "https://vercel.com/docs/plans/hobby",
+    "vercelProductionRetention": "https://vercel.com/docs/deployment-retention"
+  },
+  "secretsIncluded": false
+}

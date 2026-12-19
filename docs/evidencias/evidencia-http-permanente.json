@@ -1,0 +1,198 @@
+{
+  "checked_at": "2026-12-19T18:53:24.376Z",
+  "public_url": "https://hybridge-blog-api-fackkerdroiid.vercel.app",
+  "mode": "crud-sintetico",
+  "checks": [
+    {
+      "check": "GET raíz",
+      "expected_status": 200,
+      "observed_status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "GET health",
+      "expected_status": 200,
+      "observed_status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "health confirma conexión de la aplicación con su DB",
+      "result": "PASS"
+    },
+    {
+      "check": "GET autores público",
+      "expected_status": 200,
+      "observed_status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "GET publicaciones público",
+      "expected_status": 200,
+      "observed_status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "perfil sin JWT",
+      "expected_status": 401,
+      "observed_status": 401,
+      "result": "PASS"
+    },
+    {
+      "check": "ruta inexistente",
+      "expected_status": 404,
+      "observed_status": 404,
+      "result": "PASS"
+    },
+    {
+      "check": "alta de cuenta sintética solicitada explícitamente",
+      "expected_status": 201,
+      "observed_status": 201,
+      "result": "PASS"
+    },
+    {
+      "check": "Passport Local autentica la cuenta sintética",
+      "result": "PASS"
+    },
+    {
+      "check": "perfil con JWT",
+      "expected_status": 200,
+      "observed_status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "perfil no expone contraseña ni hash",
+      "result": "PASS"
+    },
+    {
+      "check": "POST /api/authors sin JWT",
+      "expected_status": 401,
+      "observed_status": 401,
+      "result": "PASS"
+    },
+    {
+      "check": "PATCH /api/authors/0 sin JWT",
+      "expected_status": 401,
+      "observed_status": 401,
+      "result": "PASS"
+    },
+    {
+      "check": "DELETE /api/authors/0 sin JWT",
+      "expected_status": 401,
+      "observed_status": 401,
+      "result": "PASS"
+    },
+    {
+      "check": "POST /api/posts sin JWT",
+      "expected_status": 401,
+      "observed_status": 401,
+      "result": "PASS"
+    },
+    {
+      "check": "PATCH /api/posts/0 sin JWT",
+      "expected_status": 401,
+      "observed_status": 401,
+      "result": "PASS"
+    },
+    {
+      "check": "DELETE /api/posts/0 sin JWT",
+      "expected_status": 401,
+      "observed_status": 401,
+      "result": "PASS"
+    },
+    {
+      "check": "DELETE /api/posts sin JWT",
+      "expected_status": 401,
+      "observed_status": 401,
+      "result": "PASS"
+    },
+    {
+      "check": "crear autor sintético",
+      "expected_status": 201,
+      "observed_status": 201,
+      "result": "PASS"
+    },
+    {
+      "check": "respuesta de creación corresponde al autor sintético propio",
+      "result": "PASS"
+    },
+    {
+      "check": "editar autor sintético",
+      "expected_status": 200,
+      "observed_status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "post vacío se rechaza",
+      "expected_status": 400,
+      "observed_status": 400,
+      "result": "PASS"
+    },
+    {
+      "check": "crear publicación sintética",
+      "expected_status": 201,
+      "observed_status": 201,
+      "result": "PASS"
+    },
+    {
+      "check": "respuesta corresponde a la publicación y al autor propios",
+      "result": "PASS"
+    },
+    {
+      "check": "leer publicación sintética",
+      "expected_status": 200,
+      "observed_status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "actualización parcial de publicación",
+      "expected_status": 200,
+      "observed_status": 200,
+      "result": "PASS"
+    },
+    {
+      "check": "PATCH conserva el contenido que no fue enviado",
+      "result": "PASS"
+    },
+    {
+      "check": "DELETE sin id en body",
+      "expected_status": 400,
+      "observed_status": 400,
+      "result": "PASS"
+    },
+    {
+      "check": "DELETE id en body CP3",
+      "expected_status": 204,
+      "observed_status": 204,
+      "result": "PASS"
+    },
+    {
+      "check": "204 no contiene texto ni JSON",
+      "result": "PASS"
+    },
+    {
+      "check": "publicación eliminada ya no aparece",
+      "expected_status": 404,
+      "observed_status": 404,
+      "result": "PASS"
+    },
+    {
+      "check": "repetir eliminación CP3 devuelve 404",
+      "expected_status": 404,
+      "observed_status": 404,
+      "result": "PASS"
+    },
+    {
+      "check": "eliminar autor propio",
+      "expected_status": 204,
+      "observed_status": 204,
+      "result": "PASS"
+    },
+    {
+      "check": "DELETE del autor devuelve cuerpo vacío",
+      "result": "PASS"
+    }
+  ],
+  "synthetic_account_note": "La cuenta sintética se conserva para futuras comprobaciones; autores y publicaciones de esta ejecución se eliminan lógicamente.",
+  "passed": 34,
+  "failed": 0
+}

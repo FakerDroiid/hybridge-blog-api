@@ -1,6 +1,23 @@
 # Hybridge Blog API
 
-Proyecto de Desarrollo Back-End para los checkpoints **3, 5 y 6**. Implementa Express, Sequelize, autores/publicaciones relacionados, migraciones versionadas, Passport Local y JWT. Los datos de prueba son sintéticos.
+Proyecto de Desarrollo Back-End para los checkpoints **3, 5, 6 y 8**. Implementa Express, Sequelize, autores/publicaciones relacionados, migraciones versionadas, Passport Local y JWT. Los datos de prueba son sintéticos.
+
+## API pública
+
+**URL de producción:** [hybridge-blog-api-fackkerdroiid.vercel.app](https://hybridge-blog-api-fackkerdroiid.vercel.app).
+
+Enlaces de lectura que funcionan sin iniciar sesión:
+
+- [Estado de la API y su conexión a PostgreSQL](https://hybridge-blog-api-fackkerdroiid.vercel.app/health): devuelve `200` y `{"status":"ok"}`.
+- [Publicación sintética de demostración](https://hybridge-blog-api-fackkerdroiid.vercel.app/api/posts/2).
+- [Autor sintético de demostración](https://hybridge-blog-api-fackkerdroiid.vercel.app/api/authors/2).
+- [Lista de publicaciones](https://hybridge-blog-api-fackkerdroiid.vercel.app/api/posts).
+
+La API está en un proyecto normal de **Vercel Hobby** y la base PostgreSQL está guardada en una cuenta **Neon Free**. No tienen la caducidad programada de un recurso temporal. La disponibilidad depende de mantener las cuentas y de las cuotas y condiciones de los proveedores. [Planes de Vercel Hobby](https://vercel.com/docs/plans/hobby), [Neon Free](https://neon.com/pricing).
+
+El alias de producción está asignado al despliegue activo y lo mantiene dentro de las excepciones de retención de Vercel. Tras inactividad puede haber una pequeña demora en la primera petición mientras se activa el cómputo de la base. [Retención del alias de producción](https://vercel.com/docs/deployment-retention), [reactivación de Neon](https://neon.com/docs/introduction/scale-to-zero).
+
+El **19 de diciembre de 2026** se verificaron **34 comprobaciones HTTP públicas, todas aprobadas**. También se crearon el autor y la publicación de demostración, se realizó otro despliegue del mismo código y se comprobó que conservaban sus IDs y los campos de contenido examinados en PostgreSQL. Las evidencias sin credenciales están en [`docs/evidencias/evidencia-http-permanente.json`](docs/evidencias/evidencia-http-permanente.json), [`persistencia-demo-permanente.json`](docs/evidencias/persistencia-demo-permanente.json) y [`despliegue-permanente-verificado.json`](docs/evidencias/despliegue-permanente-verificado.json).
 
 ## Instalación y ejecución local
 
@@ -29,11 +46,11 @@ npm start
 
 En producción establece `NODE_ENV=production`, `DATABASE_URL` de PostgreSQL y `JWT_SECRET` privado. El servidor usa el `PORT` del proveedor y escucha en `0.0.0.0`. Sin PostgreSQL o sin un secreto válido, no inicia.
 
-Si la conexión requiere TLS, usa `DATABASE_SSL=true`: la verificación del certificado sigue habilitada. No se publican URLs privadas de base de datos ni tokens. `render.yaml` es una plantilla de servicios Free preparada para Render; no se desplegó en Render. Para ese arranque tradicional se usan `npm start` y el build `npm ci --omit=dev`. Umzug pertenece a las dependencias de producción; SQLite solo a las de desarrollo.
+Si la conexión requiere TLS, usa `DATABASE_SSL=true`: la verificación del certificado sigue habilitada. La conexión activa a Neon usa TLS con verificación del certificado. Las variables de producción se configuran privadamente en Vercel; no se publican URLs privadas de base de datos ni tokens.
 
-La verificación local más reciente tiene **26 comprobaciones aprobadas**. Además, el 18 de diciembre de 2026 se verificaron **17 comprobaciones sobre la URL HTTPS pública con PostgreSQL 18.7 de Neon**. La adaptación serverless está en `api/index.js`, `lib/serverless-handler.js` y `vercel.json`; `pg` se referencia explícitamente para que el empaquetador incluya el driver. Los resultados públicos históricos, sin credenciales ni tokens, están en [`docs/evidencias/cp8_http_publico.json`](docs/evidencias/cp8_http_publico.json).
+El código desplegado y verificado corresponde al commit [`827fd5a`](https://github.com/FakerDroiid/hybridge-blog-api/commit/827fd5adabf841fa6db12c45c8f71ec63ef1ea2f). La adaptación serverless está en `api/index.js`, `lib/serverless-handler.js` y `vercel.json`; `pg` se referencia explícitamente para que el empaquetador incluya el driver. Umzug pertenece a las dependencias de producción; SQLite solo a las de desarrollo.
 
-La URL temporal fue https://rapid-sequoia-2afnr2j.tmp.now, con caducidad exacta **18 de diciembre de 2026 a las 07:41:04.768 de Cancún (12:41:04.768 UTC)**. La base Neon sin reclamar caduca el 21 de diciembre de 2026 a las 11:37:44.857 UTC; eso no extiende la vigencia de la URL. Las comprobaciones documentan el comportamiento durante su disponibilidad, no disponibilidad posterior. Véase [`README_DESPLIEGUE_TEMPORAL.md`](README_DESPLIEGUE_TEMPORAL.md) para la configuración, evidencia y límites.
+`index.js` conserva el arranque tradicional mediante `npm start`; las migraciones también se pueden aplicar con `npm run db:migrate`. La plantilla `render.yaml` se conserva como material del ejercicio y no corresponde al servicio activo.
 
 ## Modelos y migraciones
 
@@ -81,12 +98,18 @@ La materia exige **autenticación**, no un sistema editorial de roles: todos los
 npm test
 ```
 
-La última ejecución guardada en `test-results.txt` tuvo **26 comprobaciones aprobadas, 0 fallidas**. Usa peticiones HTTP reales mediante `fetch` contra servidores Express escuchando en puertos locales efímeros. Comprueba CRUD, 401 en los seis endpoints mutantes, validación, 404, 204 con cuerpo vacío, bcrypt, JWT inválido/expirado, llave foránea, borrado lógico, migraciones idempotentes y lectura persistente desde una segunda conexión al archivo SQLite. No contiene tokens ni credenciales de usuario reales.
+La última ejecución local guardada en `test-results.txt` tuvo **27 comprobaciones aprobadas, 0 fallidas**. Usa peticiones HTTP reales mediante `fetch` contra servidores Express escuchando en puertos locales efímeros. Comprueba CRUD, 401 en los seis endpoints mutantes, validación, 404, 204 con cuerpo vacío, bcrypt, JWT inválido/expirado, llave foránea, borrado lógico, migraciones idempotentes y lectura persistente desde una segunda conexión al archivo SQLite. No contiene tokens ni credenciales de usuario reales.
 
 El adaptador serverless reutiliza una inicialización válida y comparte la inicialización en curso entre peticiones. Si el arranque falla, intenta cerrar su pool y descarta la promesa rechazada para permitir que una petición posterior vuelva a iniciar la aplicación. Las pruebas HTTP reproducen un primer fallo con respuesta 503 seguido de recuperación 200, verifican el cierre del pool fallido y la reutilización del arranque correcto. Un error al cerrar el pool tampoco impide el reintento.
+
+Otra prueba HTTP verifica que el diagnóstico interno conserva códigos de conexión útiles y descarta mensajes libres, URLs, contraseñas y JWT, sin enviar las causas internas en la respuesta pública.
 
 La instalación reportó alertas moderadas transitivas de Sequelize/Umzug: `audit-production.json` conserva el informe de npm (**7 moderadas, 0 altas y 0 críticas** en producción). No se forzó una versión incompatible de Sequelize. Se fijó `tar@8.0.2` para el árbol de SQLite de desarrollo, eliminando la alerta alta de esa dependencia. Este estado no equivale a una auditoría de seguridad completa.
 
 ## Referencias
 
 Las consignas fueron consultadas en las lecciones de Hybridge de APIs RESTful, Bases de datos y ORMs, CRUDs y Autenticación. Para la implementación se verificaron las APIs de [asociaciones de Sequelize 6](https://sequelize.org/docs/v6/core-concepts/assocs/), [Passport Local](https://www.passportjs.org/packages/passport-local/) y [Passport JWT](https://www.passportjs.org/packages/passport-jwt/).
+
+## Registro histórico
+
+La primera entrega temporal y sus comprobaciones se conservan en [`README_DESPLIEGUE_TEMPORAL.md`](README_DESPLIEGUE_TEMPORAL.md). La URL vigente de revisión es la de producción indicada al inicio de este documento.
